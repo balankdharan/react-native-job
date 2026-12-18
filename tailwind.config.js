@@ -1,6 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
+  presets: [require("nativewind/preset")],
+  darkMode: "class",
+  // On web, react-native-web gives images their pixel size as an inline style;
+  // this lets classes like w-[130px] win over it. No effect on iOS/Android.
+  important: true,
   theme: {
     extend: {
       colors: {

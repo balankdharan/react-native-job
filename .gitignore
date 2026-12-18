@@ -18,3 +18,11 @@ web-build/
 
 expo-env.d.ts
 # @end expo-cli
+# backend
+backend/node_modules/
+backend/.env
+backend/uploads/
+
+# local env
+.env
+.env.local

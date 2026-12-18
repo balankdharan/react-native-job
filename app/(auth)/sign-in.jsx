@@ -5,14 +5,34 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { images } from "../../constants";
 import FormField from "@/components/FormField";
 import CustomButton from "@/components/CustomButton";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
+import { signIn } from "../../lib/api";
+import { useGlobalContext } from "../../context/GlobalProvider";
 const SignIn = () => {
   const [form, setForm] = useState({
     email: "",
     password: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const submit = () => {};
+  const [error, setError] = useState("");
+  const { login } = useGlobalContext();
+
+  const submit = async () => {
+    if (!form.email.trim() || !form.password.trim()) {
+      setError("Please fill in all fields");
+      return;
+    }
+    setIsSubmitting(true);
+    setError("");
+    try {
+      await login(await signIn(form.email, form.password));
+      router.replace("/home");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   return (
     <SafeAreaView className="bg-primary h-full">
       <ScrollView>
@@ -22,7 +42,7 @@ const SignIn = () => {
             resizeMode="contain"
             className="w-[115px] h-[35px]"
           />
-          <Text className="text-2xl text-white text-semibold mt-10 font-psemibold">
+          <Text className="text-2xl text-white mt-10 font-psemibold">
             Log in to Aora
           </Text>
           <FormField
@@ -31,6 +51,7 @@ const SignIn = () => {
             handleChangeText={(e) => setForm({ ...form, email: e })}
             otherStyles="mt-7"
             keyboardType="email-address"
+            autoComplete="email"
           />
           <FormField
             title="Password"
@@ -38,6 +59,9 @@ const SignIn = () => {
             handleChangeText={(e) => setForm({ ...form, password: e })}
             otherStyles="mt-7"
           />
+          {error ? (
+            <Text className="text-red-400 font-pmedium mt-5">{error}</Text>
+          ) : null}
           <CustomButton
             title="Sign In"
             handlePress={submit}

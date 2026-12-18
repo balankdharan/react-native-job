@@ -1,10 +1,11 @@
 import { View, Text, Image } from "react-native";
 import { Tabs, Redirect } from "expo-router";
+import { useGlobalContext } from "../../context/GlobalProvider";
 import { icons } from "../../constants";
 
 const TabIcon = ({ icon, color, name, focused }) => {
   return (
-    <View className="items-center justify-center gap-2">
+    <View className="items-center justify-center gap-1 w-20">
       <Image
         source={icon}
         resizeMode="contain"
@@ -22,6 +23,9 @@ const TabIcon = ({ icon, color, name, focused }) => {
 };
 
 const TabsLayout = () => {
+  const { isLoading, isLoggedIn } = useGlobalContext();
+  if (!isLoading && !isLoggedIn) return <Redirect href="/sign-in" />;
+
   return (
     <Tabs
       screenOptions={{
@@ -33,6 +37,7 @@ const TabsLayout = () => {
           borderTopWidth: 1,
           borderTopColor: "#232533",
           height: 84,
+          paddingTop: 12,
         },
       }}
     >

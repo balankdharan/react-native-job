@@ -1,25 +1,29 @@
 import { Redirect, router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Image, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { images } from "../constants";
 import CustomButton from "@/components/CustomButton";
+import { useGlobalContext } from "../context/GlobalProvider";
 
 export default function App() {
+  const { isLoading, isLoggedIn } = useGlobalContext();
+
+  if (isLoading) {
+    return (
+      <View className="bg-primary flex-1 items-center justify-center">
+        <ActivityIndicator color="#FF9C01" size="large" />
+      </View>
+    );
+  }
+  if (isLoggedIn) return <Redirect href="/home" />;
+
   return (
     <SafeAreaView className="bg-primary h-full">
-      <ScrollView
-        contentContainerStyle={{
-          height: "100%",
-        }}
-      >
+      <ScrollView contentContainerStyle={{ height: "100%" }}>
         <View className="w-full flex justify-center items-center min-h-[85vh] px-4">
-          <Image
-            source={images.logo}
-            className="w-[130px] h-[84px]"
-            resizeMode="contain"
-          />
+          <Image source={images.logo} className="w-[130px] h-[84px]" resizeMode="contain" />
 
           <Image
             source={images.cards}
@@ -40,8 +44,8 @@ export default function App() {
           </View>
 
           <Text className="text-sm font-pregular text-gray-100 mt-7 text-center">
-            Where creativity meets innovation : embark on a journey of limitless
-            exploration with main app
+            Where creativity meets innovation: share short videos and the prompts
+            behind them.
           </Text>
           <CustomButton
             title="Continue with Email"
@@ -54,11 +58,3 @@ export default function App() {
     </SafeAreaView>
   );
 }
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     backgroundColor: "#fff",
-//     alignItems: "center",
-//     justifyContent: "center",
-//   },
-// });
